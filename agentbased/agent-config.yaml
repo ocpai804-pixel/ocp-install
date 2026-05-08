@@ -1,0 +1,33 @@
+apiVersion: v1alpha1
+kind: AgentConfig
+metadata:
+  name: rurda-agent-config
+rendezvousIP: 190.170.20.170         # mentioned the ip of any masters which you can use as bootstrap
+hosts:
+  - hostname: master-shubham.shubham.lab.kuberox.net        # master hostname
+    role: master
+    interfaces:
+      - name: ens32                          # network con name
+        macAddress: 00:50:56:85:08:45
+    networkConfig:
+      interfaces:
+        - name: ens32
+          type: ethernet
+          state: up
+          ipv4:
+            enabled: true
+            dhcp: false
+            address:
+              - ip: 190.170.20.170           # ip address of master which you want to work as bootstrap
+                prefix-length: 23
+          ipv6:
+            enabled: false
+      dns-resolver:
+        config:
+          server:
+            - 190.170.20.169                 # DNS server infomation
+      routes:
+        config:
+          - destination: 0.0.0.0/0
+            next-hop-address: 190.170.20.1    # Gateway info
+            next-hop-interface: ens32
